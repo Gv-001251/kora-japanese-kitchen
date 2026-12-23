@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sakura-pink: #E9B9B8;
+  --japanese-red: #B52C27;
+  --warm-ivory: #F8F5EF;
+  --charcoal: #24211F;
+  --muted-rose: #C98D91;
+  --soft-beige: #E9DFD5;
+
+  --background: var(--warm-ivory);
+  --foreground: var(--charcoal);
 }
 
 @theme inline {
+  --color-sakura: var(--sakura-pink);
+  --color-crimson: var(--japanese-red);
+  --color-ivory: var(--warm-ivory);
+  --color-charcoal: var(--charcoal);
+  --color-rose: var(--muted-rose);
+  --color-beige: var(--soft-beige);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-display: var(--font-shippori-mincho), serif;
+  --font-serif: var(--font-cormorant), serif;
+  --font-sans: var(--font-jakarta), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--warm-ivory);
+  color: var(--charcoal);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--warm-ivory);
+  color: var(--charcoal);
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Native <dialog> modal scroll containment per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(36, 33, 31, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--warm-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-rose);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--japanese-red);
+}
+
+/* Marquee animation for category ribbon */
+@keyframes kora-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kora-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kora-marquee-track {
+    animation: kora-marquee 32s linear infinite;
+  }
+  .kora-marquee-track:hover,
+  .kora-marquee-track:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+/* Focus ring polish */
+:focus-visible {
+  outline: 2px solid var(--japanese-red);
+  outline-offset: 3px;
 }
